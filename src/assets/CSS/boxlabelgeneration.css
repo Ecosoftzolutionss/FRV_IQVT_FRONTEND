@@ -1,0 +1,336 @@
+.box-label-generation-page { width: 100%; padding: 0; color: #17243b; }
+.blg-card { background: #fff; border: 1px solid #d9deea; border-radius: 10px; box-shadow: 0 2px 7px rgba(20,42,80,.06); }
+.blg-details-card .card-body { padding: 14px 20px 16px; }
+.blg-list-card { margin-top: 16px; }
+.blg-list-card .card-body { padding: 12px 16px 10px; }
+.blg-section-title { color: #0645c5; font-size: 12px; font-weight: 700; letter-spacing: .15px; border-left: 3px solid #0645c5; padding-left: 9px; margin-bottom: 14px; min-height: 20px; display: flex; align-items: center; }
+.blg-top-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr .72fr .72fr; gap: 14px; }
+.blg-field label, .blg-scan-entry label { display: block; color: #30394b; font-size: 11px; font-weight: 500; margin-bottom: 5px; }
+.blg-field label span, .blg-scan-entry label span { color: #dc3545; font-weight: 700; }
+
+
+/* INPUT FIELDS - SAME AS BOX MASTER */
+
+.box-label-generation-page .form-control {
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #bfcfea;
+  border-radius: 4px;
+  background: #fff;
+  color: #30394b;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.box-label-generation-page .form-control::placeholder {
+  color: #8493aa;
+  opacity: 1;
+  font-size: 12px;
+}
+
+.box-label-generation-page .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16);
+}
+
+.box-label-generation-page .form-control[readonly] {
+  background-color: #f1f1f1;
+  color: #687487;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+/* FIELD LABELS - SAME AS BOX MASTER */
+
+.blg-field label,
+.blg-scan-entry label {
+  display: block;
+  color: #30394b;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+
+.blg-scan-progress-row { display: grid; grid-template-columns: 1.45fr .9fr; gap: 18px; margin-top: 18px; align-items: stretch; }
+.blg-scan-entry { padding-right: 16px; border-right: 1px solid #edf0f5; display: flex; flex-direction: column; }
+.blg-scan-input-group { display: flex; width: 100%; }
+.blg-scan-input-group .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.blg-scan-btn { min-width: 40px; height: 36px; background: #0645d5 !important; border: 1px solid #0645d5 !important; border-radius: 0 6px 6px 0 !important; color: #fff !important; font-size: 17px; line-height: 1; }
+.blg-status { margin-top: auto; padding: 6px 10px; border-radius: 6px; font-size: 10px; display: flex; align-items: center; gap: 7px; min-height: 25px; }
+.blg-status.ready, .blg-status.complete { background: #eaf8ee; color: #19833b; }
+.blg-status.waiting { background: #f2f4f8; color: #64748b; }
+.blg-status-dot { width: 14px; height: 14px; border-radius: 50%; background: #198f3b; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+.blg-status.waiting .blg-status-dot { background: #9aa5b5; }
+.blg-progress-card { background: #f0f4ff; border-radius: 8px; padding: 12px 14px; min-height: 96px; }
+.blg-progress-title { color: #0645c5; font-size: 11px; font-weight: 700; display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.blg-progress-title svg { font-size: 16px; }
+.blg-progress-count { font-size: 11px; color: #263449; margin-bottom: 9px; }
+.blg-progress-count strong { color: #0645c5; font-size: 14px; margin: 0 4px; }
+.blg-progress-track { height: 8px; background: #d7dce7; border-radius: 10px; overflow: hidden; margin-right: 25px; }
+.blg-progress-fill { height: 100%; background: #174bd7; border-radius: 10px; transition: width .2s ease; }
+.blg-progress-percent { text-align: right; color: #0645c5; font-size: 10px; font-weight: 700; margin-top: -12px; }
+.blg-list-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.blg-list-header .blg-section-title { margin: 0; }
+.blg-list-tools { display: flex; align-items: center; gap: 8px; }
+.blg-count-badge { background: #eaf8ee; color: #19833b; border-radius: 14px; padding: 4px 9px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.blg-count-badge.done { background: #d9f3e1; }
+.blg-search { width: 155px; min-height: 30px !important; height: 30px !important; font-size: 10px !important; }
+.blg-action-btn { width: 23px; height: 23px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 5px; color: #dc3545; background: #fde8ea; cursor: pointer; font-size: 11px; }
+.blg-bottom-actions { display: flex; justify-content: center; gap: 10px; margin: 18px 0 4px; }
+.blg-generate-btn { min-width: 145px; background: #0645d5 !important; border: 1px solid #0645d5 !important; color: #fff !important; border-radius: 6px; font-size: 11px; font-weight: 600; padding: 8px 14px; }
+.blg-generate-btn:disabled { opacity: .5; }
+.blg-clear-btn { min-width: 90px; background: #fff !important; border: 1px solid #0645d5 !important; color: #0645d5 !important; border-radius: 6px; font-size: 11px; font-weight: 600; padding: 8px 14px; }
+.blg-no-access { padding: 24px; color: #dc3545; }
+
+
+/* =====================================
+   BOX LABEL PREVIEW - 100mm x 50mm
+===================================== */
+
+
+/* =========================================
+   BOX LABEL - 100mm x 50mm
+========================================= */
+
+.blg-print-area {
+  width: 100mm;
+  height: 50mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2mm;
+  box-sizing: border-box;
+  background: #fff;
+  color: #111;
+  border: 1.5px solid #111;
+  border-radius: 3mm;
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.blg-label-heading {
+  width: 100%;
+  height: 8mm;
+  min-height: 8mm;
+  display: grid;
+  grid-template-columns: 25mm 1fr 25mm;
+  align-items: center;
+  background: #06243b;
+  color: #fff;
+  border-radius: 2mm;
+  margin-bottom: 1.5mm;
+  padding: 0 2mm;
+  box-sizing: border-box;
+}
+
+.blg-logo-container {
+  width: 23mm;
+  height: 6.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 1mm;
+  overflow: hidden;
+}
+
+.blg-company-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 23mm;
+  max-height: 6.5mm;
+  object-fit: contain;
+  padding: 0.5mm;
+  box-sizing: border-box;
+}
+
+.blg-label-heading-text {
+  text-align: center;
+  font-size: 17pt;
+  line-height: 1;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: .3px;
+}
+
+.blg-header-spacer {
+  width: 100%;
+}
+
+/* DETAILS + QR */
+
+.blg-label-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27mm;
+  gap: 2mm;
+  align-items: center;
+  height: 34mm;
+  box-sizing: border-box;
+}
+
+.blg-label-details {
+  width: 100%;
+  border: 1px solid #222;
+  box-sizing: border-box;
+}
+
+.blg-label-details > div {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  height: 6.3mm;
+  min-height: 6.3mm;
+  border-bottom: 1px solid #222;
+  box-sizing: border-box;
+}
+
+.blg-label-details > div:last-child {
+  border-bottom: none;
+}
+
+.blg-label-details b {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  background: #e8e8e8;
+  border-right: 1px solid #222;
+  padding: 0 1mm;
+  font-size: 6.5pt;
+  line-height: 1;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.blg-label-details span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 1mm;
+  font-size: 7.5pt;
+  line-height: 1;
+  font-weight: 700;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+/* QR CODE */
+
+.blg-label-qr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 27mm;
+  height: 27mm;
+}
+
+.blg-label-qr svg {
+  display: block;
+  width: 26mm !important;
+  height: 26mm !important;
+  max-width: 100%;
+}
+
+/* SELECT */
+
+.blg-select__menu-portal {
+  z-index: 9999;
+}
+
+/* PREVIEW RESPONSIVE */
+
+@media (max-width: 480px) {
+  .blg-print-area {
+    transform-origin: top left;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  @page {
+    size: 100mm 50mm;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 100mm !important;
+    height: 50mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+/* BOX LABEL MODAL BUTTONS */
+
+.blg-label-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.blg-label-footer .btn {
+  min-width: 115px;
+  height: 36px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 7px 16px;
+}
+
+/* SAVE PDF */
+
+.blg-save-pdf-btn {
+  background: #164bc5 !important;
+  border: 1px solid #164bc5 !important;
+  color: #fff !important;
+}
+
+/* PRINT */
+
+.blg-print-btn {
+  background: #159447 !important;
+  border: 1px solid #159447 !important;
+  color: #fff !important;
+}
+
+/* CANCEL */
+
+.blg-cancel-btn {
+  background: #fff !important;
+  border: 1px solid #dc5555 !important;
+  color: #dc3545 !important;
+}
+
+.blg-save-pdf-btn:hover {
+  background: #103da5 !important;
+}
+
+.blg-print-btn:hover {
+  background: #107a39 !important;
+}
+
+.blg-cancel-btn:hover {
+  background: #fff1f1 !important;
+}
+
+@media (max-width: 480px) {
+  .blg-label-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .blg-label-footer .btn {
+    min-width: 100px;
+  }
+}

@@ -1,0 +1,540 @@
+
+/* =====================================
+   BOX MASTER PAGE
+===================================== */
+
+.box-master-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* =====================================
+   FORM AND TABLE CARDS
+===================================== */
+
+.box-form-card,
+.box-table-card {
+  border: 1px solid #d9deea;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(20, 42, 80, 0.06);
+  background: #fff;
+}
+
+.box-form-card .card-body {
+  padding: 18px 20px 14px;
+}
+
+/* =====================================
+   SECTION TITLES
+===================================== */
+
+.box-section-title,
+.box-table-title {
+  color: #0645c5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 18px;
+  padding-left: 10px;
+  border-left: 3px solid #0645c5;
+}
+
+.box-label {
+  display: block;
+  color: #30394b;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.box-required {
+  color: #dc3545;
+  font-weight: 700;
+}
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.box-master-page .form-control {
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid #bfcfea;
+  border-radius: 4px;
+  background: #fff;
+  color: #30394b;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.box-master-page .form-control::placeholder {
+  color: #8493aa;
+  opacity: 1;
+}
+
+.box-master-page .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16);
+}
+
+/* Read-only Part Details */
+
+.box-master-page .form-control[readonly] {
+  background-color: #f1f1f1;
+  color: #687487;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   PART NUMBER DROPDOWN
+===================================== */
+
+.box-select-container {
+  width: 100%;
+  font-size: 12px;
+}
+
+.box-select__control {
+  width: 100%;
+  height: 38px !important;
+  min-height: 38px !important;
+  border: 1px solid #bfcfea !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  font-size: 12px;
+}
+
+.box-select__control:hover {
+  border-color: #0d6efd !important;
+}
+
+.box-select__control--is-focused {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16) !important;
+}
+
+.box-select__value-container {
+  padding: 2px 12px !important;
+}
+
+.box-select__placeholder {
+  color: #8493aa !important;
+  font-size: 12px;
+}
+
+.box-select__single-value {
+  color: #30394b;
+  font-size: 12px;
+}
+
+.box-select__indicators {
+  height: 36px;
+}
+
+.box-select__indicator {
+  padding: 8px;
+  color: #9aa8bc;
+}
+
+.box-select__indicator-separator {
+  background-color: #cbd5e1;
+}
+
+.box-select__menu {
+  z-index: 9999 !important;
+  border: 1px solid #d9deea;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.box-select__option {
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.box-select__option--is-focused {
+  background: #deebff;
+  color: #0645c5;
+}
+
+.box-select__option--is-selected {
+  background: #0645c5;
+  color: #fff;
+}
+
+/* =====================================
+   VALIDATION
+===================================== */
+
+.box-error-input {
+  border-color: #dc3545 !important;
+}
+
+.box-field-error {
+  color: #dc3545;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* =====================================
+   FORM ACTIONS
+===================================== */
+
+.box-form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #edf0f5;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.box-save-btn,
+.box-cancel-btn {
+  min-width: 103px;
+  height: 40px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.box-save-btn {
+  background: #0645b5 !important;
+  border: 1px solid #0645b5 !important;
+  color: #fff !important;
+}
+
+.box-save-btn:hover {
+  background: #003b9e !important;
+}
+
+.box-cancel-btn {
+  background: #fff !important;
+  border: 1px solid #0645b5 !important;
+  color: #0645b5 !important;
+}
+
+.box-cancel-btn:hover {
+  background: #f0f5ff !important;
+}
+
+/* =====================================
+   TABLE CARD
+===================================== */
+
+.box-table-card {
+  margin-top: 18px;
+}
+
+.box-table-card .card-body {
+  padding: 14px 16px 12px;
+}
+
+.box-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.box-table-title {
+  margin: 0;
+}
+
+.box-search-box {
+  max-width: 180px;
+  min-height: 32px !important;
+  height: 32px !important;
+}
+
+/* =====================================
+   TABLE DESIGN
+===================================== */
+
+.box-master-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.box-master-table thead th {
+  background: #edf1f8;
+  color: #19345f;
+  font-weight: 700;
+  padding: 11px 8px;
+  white-space: nowrap;
+  border-bottom: 1px solid #d9deea;
+}
+
+.box-master-table tbody td {
+  padding: 9px 8px;
+  vertical-align: middle;
+  color: #202b3c;
+  border-bottom: 1px solid #e3e7ee;
+}
+
+.box-master-table tbody tr:nth-child(even) {
+  background: #f4f8fc;
+}
+
+.box-master-table tbody tr:hover {
+  background: #eaf2ff;
+}
+
+.box-no-records {
+  text-align: center;
+  padding: 25px !important;
+  font-size: 14px;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.box-action-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-action-btn {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.box-edit-btn {
+  color: #0875df;
+  background: #e5f1ff;
+}
+
+.box-edit-btn:hover {
+  background: #d1e7ff;
+}
+
+.box-delete-btn {
+  color: #dc3545;
+  background: #fde8ea;
+}
+
+.box-delete-btn:hover {
+  background: #fbd3d8;
+}
+
+/* =====================================
+   PAGINATION
+===================================== */
+
+.box-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 4px;
+  font-size: 12px;
+  color: #687487;
+}
+
+.box-page-size {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.box-page-size select {
+  border: 0;
+  background: #fff;
+  font-size: 12px;
+  color: #687487;
+  outline: none;
+  cursor: pointer;
+}
+
+.box-pagination button {
+  border: 0;
+  background: transparent;
+  color: #687487;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.box-pagination button:disabled {
+  color: #cbd0d8;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .box-form-card .card-body,
+  .box-table-card .card-body {
+    padding: 13px;
+  }
+
+  .box-table-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .box-search-box {
+    max-width: 100%;
+  }
+
+  .box-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .box-pagination {
+    flex-wrap: wrap;
+  }
+}
+
+
+
+/* Delete Confirmation - Same as Part Master */
+
+.box-delete-info {
+  margin-top: 12px;
+  padding: 11px;
+  background: #f5f7fb;
+  border-radius: 7px;
+  text-align: left;
+  line-height: 2;
+}
+
+.box-delete-info span {
+  color: #0645c5;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+
+.box-action-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.box-action-btn {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.box-edit-btn {
+  color: #0875df;
+  background: #e5f1ff;
+}
+
+.box-delete-btn {
+  color: #dc3545;
+  background: #fde8ea;
+}
+
+.box-edit-btn:hover {
+  background: #d1e7ff;
+}
+
+.box-delete-btn:hover {
+  background: #fbd3d8;
+}
+
+
+/* =========================================
+   BOX MASTER GRID
+   SAME AS CUSTOMER MASTER
+========================================= */
+
+.box-master-page .rdt_Table {
+  width: 100%;
+}
+
+/* HEADER */
+
+.box-master-page .rdt_TableHeadRow {
+  background: #f1f4fa !important;
+  min-height: 42px !important;
+}
+
+.box-master-page .rdt_TableCol {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #23395d !important;
+}
+
+/* BODY */
+
+.box-master-page .rdt_TableRow {
+  min-height: 55px !important;
+}
+
+.box-master-page .rdt_TableCell {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #1f2937 !important;
+}
+
+/* ALTERNATE ROW COLOR */
+
+.box-master-page .rdt_TableRow:nth-child(even) {
+  background: #f8fbff !important;
+}
+
+/* PAGINATION */
+
+.box-master-page .rdt_Pagination {
+  font-size: 14px !important;
+  min-height: 55px !important;
+}
+
+/* SEARCH */
+
+.box-master-page .box-search-box {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-width: 180px;
+  font-size: 12px !important;
+}
+
+/* ACTION BUTTONS */
+
+.box-master-page .box-action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+}
+
+.box-master-page .box-action-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,0 +1,1211 @@
+/* =========================================================
+   MOBILE BOX LABEL GENERATION
+   Responsive screen + full-viewport label modal
+   Replace the existing mobileboxlabelgeneration.css with this file.
+========================================================= */
+
+.mobile-box-label-page,
+.mobile-box-label-page * {
+  box-sizing: border-box;
+}
+
+.mobile-box-label-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 14px 22px;
+  color: #18335f;
+  background: #f4f6fb;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+}
+
+/* ---------------- HEADER ---------------- */
+
+.mbl-header {
+  width: calc(100% + 28px);
+  min-height: 112px;
+  margin: 0 -14px 16px;
+  padding: 14px 18px 19px;
+  color: #fff;
+  background: #0645b5;
+  border-radius: 0 0 24px 24px;
+}
+
+.mbl-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.mbl-logout {
+  flex: 0 0 auto;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.mbl-header h3 {
+  margin: 0 0 5px;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.mbl-header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: .95;
+}
+
+/* ---------------- FORM ---------------- */
+
+.mbl-form-card,
+.mbl-progress-card,
+.mbl-scanned-card {
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.mbl-form-card {
+  margin-bottom: 12px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(20, 42, 80, .07);
+}
+
+.mbl-field {
+  min-width: 0;
+  margin-bottom: 13px;
+}
+
+.mbl-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #243653;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.mbl-field label span {
+  color: #dc3545;
+}
+
+.mbl-field input,
+.mbl-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 8px 11px;
+  color: #25364e;
+  background: #fff;
+  border: 1px solid #d4dbe7;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.mbl-field input:focus,
+.mbl-field select:focus {
+  border-color: #0645b5;
+  box-shadow: 0 0 0 3px rgba(6, 69, 181, .10);
+}
+
+.mbl-field input[readonly] {
+  color: #39465b;
+  background: #e9ebf0;
+}
+
+.mbl-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 0;
+}
+
+.mbl-two-column .mbl-field {
+  margin-bottom: 10px;
+}
+
+/* ---------------- BARCODE SCAN ---------------- */
+
+.mbl-scan-field {
+  margin-bottom: 9px;
+}
+
+.mbl-scan-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.mbl-scan-input input {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  border-radius: 7px 0 0 7px;
+}
+
+.mbl-scan-input button {
+  display: inline-flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-height: 44px;
+  padding: 0;
+  color: #fff;
+  background: #0645c5;
+  border: 1px solid #0645c5;
+  border-radius: 0 7px 7px 0;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.mbl-scan-input button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* ---------------- STATUS ---------------- */
+
+.mbl-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mbl-status.ready,
+.mbl-status.complete {
+  color: #16803c;
+  background: #e9f8ed;
+}
+
+.mbl-status.waiting {
+  color: #64748b;
+  background: #f0f3f9;
+}
+
+.mbl-status.error {
+  color: #dc3545;
+  background: #fdebed;
+}
+
+/* ---------------- BOX PROGRESS ---------------- */
+
+.mbl-progress-card {
+  margin-bottom: 12px;
+  padding: 15px;
+  background: #edf2ff;
+}
+
+.mbl-progress-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: #0645b5;
+  font-size: 15px;
+}
+
+.mbl-progress-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  color: #26364e;
+  font-size: 13px;
+}
+
+.mbl-progress-info strong {
+  color: #0645b5;
+  font-size: 18px;
+}
+
+.mbl-progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  background: #d5dce9;
+  border-radius: 10px;
+}
+
+.mbl-progress-fill {
+  height: 100%;
+  background: #164bc5;
+  border-radius: 10px;
+  transition: width .3s ease;
+}
+
+.mbl-progress-percent {
+  margin-top: 5px;
+  color: #0645b5;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------------- SCANNED PARTS ---------------- */
+
+.mbl-scanned-card {
+  margin-bottom: 14px;
+  padding: 13px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(20, 42, 80, .06);
+}
+
+.mbl-scanned-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding-left: 9px;
+  border-left: 4px solid #0645c5;
+}
+
+.mbl-scanned-heading strong {
+  color: #0645b5;
+  font-size: 15px;
+}
+
+.mbl-scanned-heading span {
+  padding: 5px 9px;
+  color: #16803c;
+  background: #e8f8ed;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Search */
+
+.mbl-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 42px;
+  margin-bottom: 10px;
+  padding: 0 11px;
+  color: #78869b;
+  border: 1px solid #dce2ed;
+  border-radius: 7px;
+}
+
+.mbl-search input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+  color: #25364e;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Table - horizontal scrolling is limited to the table only */
+
+.mbl-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mbl-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.mbl-table th {
+  padding: 10px 7px;
+  color: #17346b;
+  background: #eef2fb;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mbl-table td {
+  padding: 9px 7px;
+  color: #202938;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.mbl-table tbody tr:nth-child(even) {
+  background: #f3f7fd;
+}
+
+.mbl-empty {
+  padding: 22px !important;
+  color: #8995a9 !important;
+}
+
+/* Delete */
+
+.mbl-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #dc3545;
+  background: #fde8ea;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mbl-delete-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ---------------- BOTTOM ACTIONS ---------------- */
+
+.mbl-bottom-actions {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding-bottom: 12px;
+}
+
+.mbl-clear-btn,
+.mbl-generate-btn,
+.mbl-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mbl-clear-btn {
+  color: #0645b5;
+  background: #fff;
+  border: 1px solid #0645b5;
+}
+
+.mbl-generate-btn,
+.mbl-primary-btn {
+  color: #fff;
+  background: #0645b5;
+  border: 1px solid #0645b5;
+}
+
+.mbl-clear-btn:disabled,
+.mbl-generate-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* Loading */
+
+.mbl-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 250px;
+  color: #0645b5;
+  font-size: 15px;
+}
+
+/* =========================================================
+   GENERATED LABEL MODAL
+   IMPORTANT: 100vw makes the overlay cover the viewport,
+   even when the mobile page is inside a narrow layout.
+========================================================= */
+
+.mbl-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, .72);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-sizing: border-box !important;
+}
+
+.mbl-generated-modal {
+  position: relative;
+  flex: 0 1 720px;
+  width: min(720px, 100%);
+  min-width: 0;
+  max-width: 720px;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  box-shadow: 0 14px 45px rgba(0, 0, 0, .28);
+  box-sizing: border-box;
+  animation: mblModalOpen .2s ease-out;
+}
+
+@keyframes mblModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Printable label preview */
+
+.mbl-label-preview-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto 18px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.mbl-label-print {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  aspect-ratio: 2 / 1;
+  margin: 0 auto;
+  padding: 2%;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+  border: 1.5px solid #111;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.mbl-label-heading {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr) 25%;
+  align-items: center;
+  width: 100%;
+  height: 20%;
+  margin-bottom: 2%;
+  padding: 0 2%;
+  color: #fff;
+  background: #06243b;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.mbl-label-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 75%;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.mbl-label-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  object-fit: contain;
+}
+
+.mbl-label-title {
+  min-width: 0;
+  color: #fff;
+  font-size: clamp(13px, 3.4vw, 27px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mbl-label-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  align-items: center;
+  gap: 2%;
+  width: 100%;
+  height: 76%;
+  min-width: 0;
+}
+
+.mbl-label-details {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #222;
+}
+
+.mbl-label-details > div {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  width: 100%;
+  height: 20%;
+  min-height: 0;
+  border-bottom: 1px solid #222;
+}
+
+.mbl-label-details > div:last-child {
+  border-bottom: 0;
+}
+
+.mbl-label-details b {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  color: #111;
+  background: #e8e8e8;
+  border-right: 1px solid #222;
+  font-size: clamp(6px, 1.15vw, 12px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.mbl-label-details span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 4px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: #111;
+  font-size: clamp(7px, 1.3vw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mbl-label-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.mbl-label-qr svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* PDF / Print / Cancel buttons */
+
+.mbl-generated-modal .mbl-label-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+}
+
+.mbl-generated-modal .mbl-label-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mbl-generated-modal .mbl-label-pdf-btn {
+  color: #fff;
+  background: #164bc5;
+  border: 1px solid #164bc5;
+}
+
+.mbl-generated-modal .mbl-label-print-btn {
+  color: #fff;
+  background: #159447;
+  border: 1px solid #159447;
+}
+
+.mbl-generated-modal .mbl-label-close-btn {
+  color: #dc3545;
+  background: #fff;
+  border: 1px solid #dc5555;
+}
+
+.mbl-generated-modal .mbl-label-actions button:active {
+  transform: translateY(1px);
+}
+
+/* ---------------- TABLET / DESKTOP ---------------- */
+
+@media (min-width: 600px) {
+  .mobile-box-label-page {
+    max-width: 520px;
+    margin: 0 auto;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .mbl-header {
+    width: calc(100% + 32px);
+    margin-right: -16px;
+    margin-left: -16px;
+  }
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 480px) {
+  .mobile-box-label-page {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .mbl-header {
+    width: calc(100% + 20px);
+    margin-right: -10px;
+    margin-left: -10px;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .mbl-generated-modal {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 11px;
+    border-radius: 12px;
+  }
+
+  .mbl-label-preview-wrap {
+    margin-bottom: 14px;
+  }
+
+  .mbl-label-print {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 7px;
+  }
+
+  .mbl-label-heading {
+    grid-template-columns: 23% minmax(0, 1fr) 23%;
+  }
+
+  .mbl-label-layout {
+    grid-template-columns: minmax(0, 1fr) 27%;
+  }
+
+  .mbl-label-details b {
+    padding-right: 2px;
+    padding-left: 2px;
+    font-size: clamp(5px, 1.65vw, 9px);
+  }
+
+  .mbl-label-details span {
+    padding-right: 2px;
+    padding-left: 2px;
+    font-size: clamp(6px, 1.8vw, 10px);
+  }
+
+  .mbl-generated-modal .mbl-label-actions {
+    gap: 7px;
+  }
+
+  .mbl-generated-modal .mbl-label-actions button {
+    min-height: 44px;
+    padding: 7px 3px;
+    gap: 5px;
+    font-size: 12px;
+  }
+}
+
+/* Very narrow phones */
+
+@media (max-width: 350px) {
+  .mobile-box-label-page {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .mbl-header {
+    width: calc(100% + 16px);
+    margin-right: -8px;
+    margin-left: -8px;
+  }
+
+  .mbl-two-column {
+    column-gap: 7px;
+  }
+
+  .mbl-field label {
+    font-size: 12px;
+  }
+
+  .mbl-field input,
+  .mbl-field select {
+    font-size: 13px;
+  }
+
+  .mbl-bottom-actions {
+    gap: 7px;
+  }
+
+  .mbl-clear-btn,
+  .mbl-generate-btn {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+
+  .mbl-generated-modal .mbl-label-actions {
+    gap: 5px;
+  }
+
+  .mbl-generated-modal .mbl-label-actions button {
+    gap: 3px;
+    font-size: 10px;
+  }
+}
+
+/* Short screens */
+
+@media (max-height: 600px) {
+  .mbl-modal-overlay {
+    align-items: flex-start;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .mbl-generated-modal {
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .mbl-generated-modal {
+    animation: none;
+  }
+
+  .mbl-progress-fill {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   LABEL SPACE UTILIZATION + FRIENDLY FONT SIZES
+   Keep this section at the very bottom of the stylesheet.
+========================================================= */
+
+/* Increase the main screen text for easier operation */
+.mobile-box-label-page {
+  font-size: 16px;
+}
+
+.mbl-field label {
+  font-size: 14px;
+}
+
+.mbl-field input,
+.mbl-field select {
+  font-size: 16px;
+}
+
+.mbl-status {
+  font-size: 14px;
+}
+
+.mbl-table th {
+  font-size: 12px;
+}
+
+.mbl-table td {
+  font-size: 13px;
+}
+
+/* Fill the complete label preview without the top/bottom blank gaps */
+.mbl-label-print {
+  display: flex;
+  flex-direction: column;
+  gap: 2%;
+  aspect-ratio: 2 / 1;
+  padding: 2%;
+}
+
+.mbl-label-heading {
+  flex: 0 0 20%;
+  height: 20%;
+  min-height: 0;
+  margin: 0;
+}
+
+.mbl-label-layout {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.mbl-label-details {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.mbl-label-details > div {
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.mbl-label-qr {
+  height: 100%;
+  min-height: 0;
+}
+
+.mbl-label-qr svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Keep the same full-height arrangement on phones */
+@media (max-width: 480px) {
+  .mbl-label-print {
+    gap: 2%;
+  }
+
+  .mbl-label-heading {
+    flex-basis: 20%;
+    height: 20%;
+  }
+
+  .mbl-label-layout {
+    height: auto;
+    flex: 1 1 auto;
+  }
+
+  .mbl-label-details {
+    height: 100%;
+  }
+
+  .mbl-label-details > div {
+    height: auto;
+  }
+}
+
+
+
+/* ==========================================
+   RESPONSIVE BOX CONFIRMATION POPUP
+   Mobile + Tablet + Desktop
+========================================== */
+
+.mbl-confirm-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    padding: 16px;
+    overflow-y: auto;
+
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    box-sizing: border-box !important;
+}
+
+.mbl-confirm-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+
+    margin: auto;
+    overflow: hidden;
+
+    background: #ffffff;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+    animation: mblConfirmOpen 0.2s ease-out;
+
+    box-sizing: border-box;
+}
+
+.mbl-confirm-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 17px 20px;
+
+    border-bottom: 1px solid #e8edf4;
+}
+
+.mbl-confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    color: #0645b5;
+    background: #edf3ff;
+    border-radius: 9px;
+
+    font-size: 18px;
+}
+
+.mbl-confirm-header h5 {
+    margin: 0;
+    color: #18335f;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mbl-confirm-body {
+    padding: 24px 22px;
+    text-align: center;
+}
+
+.mbl-confirm-warning {
+    margin-bottom: 14px;
+
+    color: #f0ad4e;
+    font-size: 38px;
+}
+
+.mbl-confirm-body h6 {
+    margin-bottom: 10px;
+
+    color: #243653;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.mbl-confirm-body p {
+    margin: 0;
+
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.mbl-confirm-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px 20px;
+
+    background: #f8faff;
+    border-top: 1px solid #e8edf4;
+}
+
+.mbl-confirm-footer button {
+    min-height: 42px;
+    padding: 9px 17px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.mbl-confirm-cancel {
+    color: #526174;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.mbl-confirm-yes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #ffffff;
+    background: #0645b5;
+    border: 1px solid #0645b5;
+}
+
+.mbl-confirm-footer button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+@keyframes mblConfirmOpen {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile screens */
+
+@media (max-width: 480px) {
+    .mbl-confirm-overlay {
+        padding: 14px;
+    }
+
+    .mbl-confirm-modal {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .mbl-confirm-header {
+        padding: 14px;
+        gap: 9px;
+    }
+
+    .mbl-confirm-header h5 {
+        font-size: 15px;
+    }
+
+    .mbl-confirm-body {
+        padding: 21px 15px;
+    }
+
+    .mbl-confirm-body h6 {
+        font-size: 14px;
+    }
+
+    .mbl-confirm-body p {
+        font-size: 13px;
+    }
+
+    .mbl-confirm-footer {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .mbl-confirm-footer button {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+}
+
+/* Very small mobile screens */
+
+@media (max-width: 350px) {
+    .mbl-confirm-header h5 {
+        font-size: 14px;
+    }
+
+    .mbl-confirm-body {
+        padding: 18px 12px;
+    }
+
+    .mbl-confirm-footer {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mbl-confirm-modal {
+        animation: none;
+    }
+}
+

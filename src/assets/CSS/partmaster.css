@@ -1,0 +1,471 @@
+
+/* =====================================
+   PART MASTER PAGE
+===================================== */
+
+.part-master-page {
+  width: 100%;
+  padding: 0;
+}
+
+/* =====================================
+   FORM AND TABLE CARDS
+===================================== */
+
+.part-form-card,
+.part-table-card {
+  border: 1px solid #d9deea;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(20, 42, 80, 0.06);
+  background: #fff;
+}
+
+.part-form-card .card-body {
+  padding: 18px 20px 14px;
+}
+
+/* =====================================
+   SECTION TITLES
+===================================== */
+
+.part-section-title,
+.part-table-title {
+  color: #0645c5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-bottom: 18px;
+  padding-left: 10px;
+  border-left: 3px solid #0645c5;
+}
+
+.part-label {
+  display: block;
+  color: #30394b;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.part-required {
+  color: #dc3545;
+  font-weight: 700;
+}
+
+/* =====================================
+   INPUT BOX DESIGN
+   SAME AS COMPANY MASTER
+===================================== */
+
+.part-master-page .form-control,
+.part-master-page input.form-control,
+.part-master-page .form-select {
+  width: 100%;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+
+  background-color: #fff !important;
+  border: 1px solid #bfcfea !important;
+  border-radius: 4px !important;
+
+  color: #30394b;
+  font-size: 12px !important;
+  font-weight: 400;
+
+  box-shadow: none;
+  outline: none;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+/* Placeholder */
+
+.part-master-page .form-control::placeholder {
+  color: #8493aa;
+  opacity: 1;
+}
+
+/* Input focus */
+
+.part-master-page .form-control:focus,
+.part-master-page .form-select:focus {
+  border-color: #0d6efd !important;
+  outline: 0;
+
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16) !important;
+}
+
+/* =====================================
+   PART TYPE AND UOM CREATABLE DROPDOWN
+===================================== */
+
+.part-master-page .part-select-container {
+  width: 100%;
+  font-size: 12px;
+}
+
+.part-master-page .part-select__control {
+  width: 100%;
+  height: 38px !important;
+  min-height: 38px !important;
+
+  background-color: #fff !important;
+  border: 1px solid #bfcfea !important;
+  border-radius: 4px !important;
+
+  box-shadow: none !important;
+  font-size: 12px;
+  cursor: text;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.part-master-page .part-select__control:hover {
+  border-color: #0d6efd !important;
+}
+
+.part-master-page .part-select__control--is-focused {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.16) !important;
+}
+
+.part-master-page .part-select__value-container {
+  padding: 2px 12px !important;
+}
+
+.part-master-page .part-select__input-container {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: #30394b;
+}
+
+.part-master-page .part-select__placeholder {
+  color: #8493aa !important;
+  font-size: 12px;
+  margin: 0;
+}
+
+.part-master-page .part-select__single-value {
+  color: #30394b;
+  font-size: 12px;
+}
+
+.part-master-page .part-select__indicators {
+  height: 36px;
+}
+
+.part-master-page .part-select__indicator {
+  padding: 8px;
+  color: #9aa8bc;
+}
+
+.part-master-page .part-select__indicator-separator {
+  background-color: #cbd5e1;
+  margin: 8px 0;
+}
+
+.part-master-page .part-select__menu {
+  z-index: 9999;
+  margin-top: 4px;
+  border-radius: 4px;
+  border: 1px solid #d9deea;
+  box-shadow: 0 4px 12px rgba(20, 42, 80, 0.12);
+  font-size: 12px;
+}
+
+.part-master-page .part-select__menu-list {
+  padding: 4px 0;
+  max-height: 200px;
+}
+
+.part-master-page .part-select__option {
+  padding: 9px 12px;
+  color: #30394b;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.part-master-page .part-select__option--is-focused {
+  background-color: #deebff;
+  color: #0645c5;
+}
+
+.part-master-page .part-select__option--is-selected {
+  background-color: #0645c5;
+  color: #fff;
+}
+
+/* =====================================
+   VALIDATION
+===================================== */
+
+.part-error-input {
+  border-color: #dc3545 !important;
+}
+
+.part-field-error {
+  color: #dc3545;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* =====================================
+   FORM BUTTONS
+===================================== */
+
+.part-form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  border-top: 1px solid #edf0f5;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+/* =====================================
+   SAVE AND CANCEL BUTTONS
+   SAME AS COMPANY MASTER
+===================================== */
+
+.part-form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #edf0f5;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.part-save-btn,
+.part-cancel-btn {
+  height: 40px;
+  min-width: 90px;
+  padding: 0 18px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* SAVE BUTTON */
+
+.part-save-btn {
+  background: #0645b5 !important;
+  border: 1px solid #0645b5 !important;
+  color: #fff !important;
+}
+
+.part-save-btn:hover {
+  background: #003b9e !important;
+  border-color: #003b9e !important;
+}
+
+/* CANCEL BUTTON */
+
+.part-cancel-btn {
+  background: #fff !important;
+  border: 1px solid #0645b5 !important;
+  color: #0645b5 !important;
+}
+
+.part-cancel-btn:hover {
+  background: #f0f5ff !important;
+  border-color: #0645b5 !important;
+}
+
+/* BUTTON FOCUS */
+
+.part-save-btn:focus,
+.part-cancel-btn:focus {
+  box-shadow: 0 0 0 3px rgba(6, 69, 181, 0.12) !important;
+  outline: none;
+}
+/* =====================================
+   TABLE
+===================================== */
+
+.part-table-card {
+  margin-top: 18px;
+}
+
+.part-table-card .card-body {
+  padding: 14px 16px 12px;
+}
+
+.part-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.part-table-title {
+  margin: 0;
+}
+
+.part-search-box {
+  max-width: 180px;
+  min-height: 32px !important;
+}
+
+/* =====================================
+   TABLE ACTION BUTTONS
+===================================== */
+
+.part-action-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.part-action-btn {
+  width: 25px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.part-edit-btn {
+  color: #0875df;
+  background: #e5f1ff;
+}
+
+.part-delete-btn {
+  color: #dc3545;
+  background: #fde8ea;
+}
+
+/* =====================================
+   DELETE INFORMATION
+===================================== */
+
+.part-delete-info {
+  margin-top: 12px;
+  padding: 11px;
+  background: #f5f7fb;
+  border-radius: 7px;
+}
+
+.part-delete-info span {
+  color: #0645c5;
+  font-weight: 600;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .part-form-card .card-body,
+  .part-table-card .card-body {
+    padding: 13px;
+  }
+
+  .part-table-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .part-search-box {
+    max-width: 100%;
+  }
+
+  .part-form-actions {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* =========================================
+   PART MASTER GRID
+   EXACT CUSTOMER MASTER TABLE THEME
+========================================= */
+
+.part-master-page .rdt_Table {
+  width: 100%;
+}
+
+/* TABLE HEADER */
+
+.part-master-page .rdt_TableHeadRow {
+  background: #f1f4fa !important;
+  min-height: 42px !important;
+}
+
+.part-master-page .rdt_TableCol {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #23395d !important;
+}
+
+/* TABLE BODY */
+
+.part-master-page .rdt_TableRow {
+  min-height: 42px !important;
+}
+
+.part-master-page .rdt_TableCell {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #1f2937 !important;
+}
+
+/* ALTERNATE ROW COLORS */
+
+.part-master-page .rdt_TableRow:nth-child(even) {
+  background: #f8fbff !important;
+}
+
+/* PAGINATION */
+
+.part-master-page .rdt_Pagination {
+  font-size: 14px !important;
+  min-height: 55px !important;
+}
+
+/* ACTION BUTTONS */
+
+.part-master-page .part-action-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.part-master-page .part-action-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d8e2f0;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SEARCH */
+
+.part-master-page .part-search-box {
+  height: 40px !important;
+  min-height: 40px !important;
+  max-width: 180px;
+  font-size: 12px !important;
+}

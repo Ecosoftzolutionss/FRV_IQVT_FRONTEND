@@ -1,0 +1,501 @@
+
+
+.lg-footer-info {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.lg-copyright {
+  font-size: 10px;
+  color: #a0aec0;
+  margin-bottom: 4px;
+}
+
+.lg-version {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+.lg-root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.lg-left {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.lg-truck-img {
+  width: 100%;
+  height: 100%;
+}
+
+.forvia-feature-strip {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lg-left-content {
+  position: absolute;
+  top: 32px;
+  left: 36px;
+  z-index: 4;
+}
+
+.lg-logo {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+.lg-tagline {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  margin: 8px 0 10px;
+  letter-spacing: 0.03em;
+}
+
+.lg-tagline-bar {
+  width: 40px;
+  height: 3px;
+  background: #4a9eff;
+  border-radius: 2px;
+}
+
+/* Bottom feature strip */
+.lg-features {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 80px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 18px 24px;
+  background: rgba(0, 15, 50, 0.65);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lg-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.lg-feat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7ec8ff;
+}
+
+.lg-feat-divider {
+  width: 1px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.lg-right {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.lg-card {
+  width: 430px;
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  border-radius: 30px;
+  padding: 65px 35px 30px;
+  position: relative;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.forvia-logo-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .10);
+
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forvia-logo {
+  position: relative;
+  font-size: 44px;
+  font-weight: 800;
+  color: #1d5cff;
+  line-height: 1;
+}
+
+.forvia-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ff4d4f;
+  border-radius: 1px;
+
+  right: -3px;
+  bottom: 5px;
+}
+
+.lg-avatar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lg-line {
+  flex: 1;
+  height: 3px;
+  background: #0a2d6e;
+}
+
+.lg-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0a2d6e;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* margin: 0 auto 16px; */
+}
+
+.lg-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.lg-subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.lg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lg-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.lg-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lg-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #a0aec0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lg-input.form-control {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e0 !important;
+  border-radius: 10px !important;
+  color: #2d3748 !important;
+  font-size: 15px !important;
+  padding: 10px 12px 10px 38px !important;
+  height: 46px !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lg-input.lg-input-pw.form-control {
+  padding-right: 40px !important;
+}
+
+.lg-input.form-control::placeholder {
+  color: #a0aec0 !important;
+}
+
+.lg-input.form-control:focus {
+  border-color: #3b6fd4 !important;
+  box-shadow: 0 0 0 3px rgba(59, 111, 212, 0.12) !important;
+  outline: none !important;
+}
+
+/* Eye toggle button */
+.lg-password-wrap { position: relative; }
+
+.lg-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  color: #666;
+  display: flex;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+
+.lg-eye-btn:hover {
+  color: #4a5568;
+}
+
+/* Checkbox row */
+.lg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lg-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4a5568;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lg-checkbox {
+  width: 13px;
+  height: 13px;
+  accent-color: #0a2d6e;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lg-forgot-link {
+  font-size: 13px;
+  color: #3375f0;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lg-forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* ── SIGN IN BUTTON ───────────────────────────────── */
+.lg-btn.btn {
+  width: 100%;
+  height: 52px;
+  background: #1d5cff !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+.lg-btn.btn:hover {
+  background: #0c3580 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.lg-btn.btn:focus,
+.lg-btn.btn:active {
+  background: #071e4a !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: translateY(0);
+}
+
+.lg-btn.btn:disabled {
+  background: #9db8ff !important;
+  color: #ffffff !important;
+  cursor: not-allowed;
+}
+
+.lg-mobility-row {
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.lg-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.lg-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #1d5cff;
+}
+
+/* Copyright */
+.lg-copyright {
+  font-size: 10px;
+  color: #a0aec0;
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 992px) {
+
+  .lg-right {
+    right: 5%;
+  }
+
+  .lg-card {
+    width: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lg-left {
+    display: none;
+  }
+  .lg-right {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .lg-card {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .lg-card {
+    padding: 55px 20px 25px;
+    border-radius: 20px;
+  }
+
+  .lg-title {
+    font-size: 24px;
+  }
+
+  .forvia-logo-circle {
+    width: 72px;
+    height: 72px;
+    top: -36px;
+  }
+
+  .forvia-logo-circle span {
+    font-size: 36px;
+  }
+}
+
+/* =====================================
+   LOGIN FOOTER - VERSION & BUILD DATE
+===================================== */
+
+.lg-footer-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding: 0 2px;
+}
+
+.lg-version,
+.lg-build-date {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8493a4;
+  margin: 0;
+}
+
+.lg-version {
+  text-align: left;
+}
+
+.lg-build-date {
+  text-align: right;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .lg-footer-info {
+    gap: 8px;
+  }
+
+  .lg-version,
+  .lg-build-date {
+    font-size: 9px;
+  }
+}

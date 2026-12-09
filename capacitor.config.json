@@ -1,0 +1,9 @@
+{
+  "appId": "com.iqvt.app",
+  "appName": "IQVT",
+  "webDir": "build",
+  "server": {
+    "cleartext": true,
+    "allowNavigation": ["10.171.178.37"]
+  }
+}

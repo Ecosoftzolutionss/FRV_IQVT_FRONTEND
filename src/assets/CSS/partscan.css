@@ -1,0 +1,1452 @@
+/* =========================================
+   RESET & BASE
+========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   CONTAINER — full viewport, no page scroll
+========================================= */
+.partscan-container {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   HEADER — fixed, never scrolls
+========================================= */
+.partscan-header {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #0b43b5, #1d5eff);
+    color: #fff;
+    padding: 22px 24px 55px;
+    border-radius: 0 0 30px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.partscan-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.partscan-header p {
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.mobility-back-icon {
+    font-size: 22px;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.mobility-back-icon:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   BODY — fills remaining height, NO scroll
+   negative margin overlaps the header curve
+========================================= */
+.partscan-body {
+    flex: 1;
+    min-height: 0;
+    max-width: 900px;
+    width: 100%;
+    margin: -38px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 15px;
+}
+
+/* =========================================
+   CUSTOMER CARD — fixed
+========================================= */
+.customer-card {
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 18px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.customer-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.customer-icon {
+    width: 44px;
+    height: 44px;
+    background: #eef4ff;
+    color: #0b43b5;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.customer-left h4 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.customer-left small {
+    color: #888;
+    font-size: 12px;
+    display: block;
+}
+
+.customer-left span {
+    display: block;
+    color: #0b43b5;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.status-badge {
+    background: #fff4d8;
+    color: #f59e0b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* =========================================
+   SCAN AREA — fixed, compact height
+========================================= */
+.scan-area {
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 10px;
+    background: #fff;
+    border: 2px dashed #5a89ff;
+    border-radius: 14px;
+    text-align: center;
+    padding: 16px 16px 22px;
+    cursor: text;
+}
+
+.scan-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    background: #eef4ff;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scan-icon {
+    font-size: 22px;
+    color: #2563eb;
+    transition: color 0.3s;
+}
+
+.scan-icon.scanning {
+    color: #22c55e;
+}
+
+.scan-area h4 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.scan-area p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.partscan-input {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+.partscan-cursor {
+    width: 2px;
+    height: 18px;
+    background: #2563eb;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   VERIFICATION TITLE — fixed
+========================================= */
+.verification-title {
+    flex-shrink: 0;
+    margin: 12px 0 6px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #173c8f;
+}
+
+/* =========================================
+   PARTS LIST — ONLY THIS SCROLLS
+========================================= */
+.parts-list {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: 5px;
+}
+
+.parts-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.parts-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.parts-list::-webkit-scrollbar-thumb {
+    background: #c0cce8;
+    border-radius: 4px;
+}
+
+/* =========================================
+   PART CARD
+========================================= */
+.part-card {
+    position: relative;
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 12px 12px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    gap: 8px;
+}
+
+.part-card.pending-card::before,
+.part-card.progress-card::before,
+.part-card.verified-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 10px;
+}
+
+.part-card.pending-card::before {
+    background: #f97316;
+}
+
+.part-card.progress-card::before {
+    background: #f59e0b;
+}
+
+.part-card.verified-card::before {
+    background: #22c55e;
+}
+
+.part-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.part-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.pending {
+    border: 2px solid #f97316;
+    color: #f97316;
+}
+
+.progress {
+    border: 2px solid #f59e0b;
+    color: #f59e0b;
+}
+
+.verified {
+    color: #16a34a;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.part-details {
+    min-width: 0;
+}
+
+.part-details h5 {
+    margin: 0 0 2px;
+    font-weight: 700;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.part-details small {
+    display: block;
+    color: #888;
+    font-size: 11px;
+}
+
+.completed-text {
+    color: #22c55e !important;
+    font-weight: 600;
+    font-size: 11px !important;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+    width: 150px;
+    height: 5px;
+    background: #ececec;
+    border-radius: 20px;
+    margin-top: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =========================================
+   PART STATUS — right side, multi-row counts
+   Each row: Label 1/2 | Box 0/2 | Part 0/2
+========================================= */
+.part-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    flex-shrink: 0;
+    width: 100px;
+    gap: 2px;
+}
+
+/* One count row: "Label  1 / 2" */
+.count-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 4px;
+    line-height: 1;
+}
+
+.count-type {
+    font-size: 10px;
+    color: #aaa;
+    font-weight: 500;
+    min-width: 28px;
+    text-align: right;
+}
+
+.count-display {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+}
+
+.count-scanned {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0b43b5;
+    line-height: 1;
+}
+
+/* green when this type is complete */
+.count-scanned.count-done {
+    color: #22c55e;
+}
+
+.count-sep {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.count-total {
+    font-size: 12px;
+    font-weight: 600;
+    color: #aaa;
+}
+
+.status-pending {
+    color: #f97316;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.status-progress {
+    color: #f59e0b;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.status-verified {
+    color: #22c55e;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.right-arrow {
+    color: #cfcfcf;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+/* =========================================
+   CONFIRM BUTTON — fixed at bottom
+========================================= */
+.btn-sticky {
+    position: relative !important;
+    bottom: auto !important;
+    flex-shrink: 0;
+}
+
+.partscan-container .customer-card {
+    background: #fff !important;
+}
+
+/* ===============================
+   STATUS BADGE
+================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: all .25s ease;
+}
+
+/* Green */
+.status-badge.green {
+    background: #EAF9EE;
+    color: #16A34A;
+}
+
+/* Orange */
+.status-badge.orange {
+    background: #FFF4D6;
+    color: #F59E0B;
+}
+
+.partscan-container .progress-card {
+    background: transparent !important;
+    height: auto !important;
+}
+
+.partscan-container .section-title {
+    color: #173c8f !important;
+}
+
+.mconfirm-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: 50px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 14px;
+    background: #0b43b5;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mconfirm-btn:hover:not(:disabled) {
+    background: #0935a0;
+}
+
+.mconfirm-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.scanned-value-display {
+    margin-top: 12px;
+    width: 90%;
+    max-width: 100%;
+    max-height: 60px;
+    overflow-y: auto;
+
+    padding: 8px 12px;
+    background: #f5f8ff;
+    border: 1px solid #cfd6e4;
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.4;
+    color: #1f2937;
+    word-break: break-all;
+    text-align: center;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET (768px - 991px)
+========================================= */
+@media (max-width: 991px) {
+    .partscan-body {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .progress-bar {
+        width: 120px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE (max-width: 767px)
+========================================= */
+@media (max-width: 767px) {
+    .partscan-header {
+        padding: 18px 16px 50px;
+    }
+
+    .partscan-header h2 {
+        font-size: 20px;
+    }
+
+    .partscan-header p {
+        font-size: 12px;
+    }
+
+    .partscan-body {
+        margin-top: -32px;
+        padding: 0 12px;
+    }
+
+    .customer-card {
+        padding: 12px 14px;
+    }
+
+    .customer-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .customer-left {
+        gap: 10px;
+    }
+
+    .customer-left h4 {
+        font-size: 14px;
+    }
+
+    .scan-area {
+        padding: 14px 14px 20px;
+        margin-top: 8px;
+    }
+
+    .scan-icon-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+
+    .scan-icon {
+        font-size: 20px;
+    }
+
+    .scan-area h4 {
+        font-size: 14px;
+    }
+
+    .part-card {
+        padding: 10px 10px 10px 16px;
+    }
+
+    .part-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .part-details h5 {
+        font-size: 13px;
+    }
+
+    .part-status {
+        width: 90px;
+    }
+
+    .count-scanned {
+        font-size: 14px;
+    }
+
+    .count-type {
+        font-size: 9px;
+    }
+
+    .progress-bar {
+        width: 110px;
+    }
+
+    .mconfirm-btn {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE / PDA (max-width: 480px)
+========================================= */
+@media (max-width: 480px) {
+
+    .partscan-container {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+    }
+
+    .partscan-body {
+        height: auto !important;
+        overflow: visible !important;
+        padding-bottom: 15px !important;
+    }
+
+    .parts-list {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .part-card {
+        flex-shrink: 0;
+    }
+
+    .btn-sticky {
+        position: relative !important;
+        width: 100%;
+        padding: 8px 0 12px !important;
+    }
+}
+
+/* =========================================
+   VERIFIED LABEL PREVIEW
+========================================= */
+
+.verified-label-preview {
+    width: 100mm;
+    height: 65mm;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #22c55e;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding-top: 5mm;
+}
+
+/* Big green check */
+.verified-check {
+    width: 13mm;
+    height: 13mm;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #16a34a;
+    font-size: 32px;
+    font-weight: 900;
+
+    line-height: 1;
+}
+
+/* VERIFIED */
+.verified-title {
+    margin-top: 1mm;
+
+    color: #16a34a;
+    font-size: 16px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* Invoice number */
+.verified-invoice {
+    margin-top: 2mm;
+
+    color: #111827;
+    font-size: 10px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+/* QR */
+.verified-qr {
+    margin-top: 5mm;
+
+    width: 30mm;
+    height: 30mm;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.verified-qr svg {
+    width: 30mm !important;
+    height: 30mm !important;
+}
+
+/* =========================================
+   VERIFIED MODAL - MOBILE RESPONSIVE
+========================================= */
+
+.partscan-verified-modal .modal-dialog {
+    width: calc(100% - 20px);
+    max-width: 520px;
+    margin: 10px auto;
+}
+
+.partscan-verified-modal .modal-content {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.partscan-verified-modal .modal-body {
+    padding: 15px !important;
+}
+
+
+/* =========================================
+   VERIFIED LABEL PREVIEW
+   Mobile = responsive
+   Print = 100mm x 65mm
+========================================= */
+
+.partscan-verified-modal .verified-label-preview {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 100 / 65;
+    height: auto;
+
+    margin: 0 auto;
+
+    background: #fff;
+    border: 1px solid #22c55e;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding-top: 25px;
+    overflow: hidden;
+}
+
+
+/* Green check */
+
+.partscan-verified-modal .verified-check {
+    width: auto;
+    height: auto;
+
+    color: #16a34a;
+    font-size: 36px;
+    font-weight: 900;
+
+    line-height: 1;
+}
+
+
+/* VERIFIED */
+
+.partscan-verified-modal .verified-title {
+    margin-top: 2px;
+    color: #16a34a;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+}
+
+
+@media (max-width: 480px) {
+
+    .partscan-verified-modal .verified-title {
+        font-size: 12px;
+        line-height: 1.15;
+        margin-top: 2px;
+    }
+
+}
+
+/* Invoice */
+
+.partscan-verified-modal .verified-invoice {
+    margin-top: 8px;
+
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+
+/* QR */
+
+.partscan-verified-modal .verified-qr {
+    margin-top: 18px;
+
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.partscan-verified-modal .verified-qr svg {
+    width: 120px !important;
+    height: 120px !important;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.partscan-verified-modal .modal-body>.d-flex {
+    margin-top: 12px !important;
+}
+
+.partscan-verified-modal .modal-body button {
+    min-width: 75px;
+    height: 38px;
+
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   SMALL PDA / MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .partscan-verified-modal .modal-dialog {
+        width: calc(100% - 16px);
+        max-width: none;
+        margin: 8px auto;
+    }
+
+    .partscan-verified-modal .modal-body {
+        padding: 10px !important;
+    }
+
+    .partscan-verified-modal .verified-label-preview {
+        width: 100%;
+        max-width: 100%;
+
+        padding-top: 14px;
+        border-radius: 6px;
+    }
+
+    .partscan-verified-modal .verified-check {
+        font-size: 28px;
+    }
+
+    .partscan-verified-modal .verified-title {
+        font-size: 16px;
+        margin-top: 3px;
+    }
+
+    .partscan-verified-modal .verified-invoice {
+        font-size: 9px;
+        margin-top: 5px;
+    }
+
+    .partscan-verified-modal .verified-qr {
+        width: 95px;
+        height: 95px;
+        margin-top: 10px;
+    }
+
+    .partscan-verified-modal .verified-qr svg {
+        width: 95px !important;
+        height: 95px !important;
+    }
+
+    .partscan-verified-modal .modal-body>.d-flex {
+        gap: 6px !important;
+        margin-top: 8px !important;
+    }
+
+    .partscan-verified-modal .modal-body button {
+        min-width: 65px;
+        height: 34px;
+        font-size: 12px;
+        padding: 4px 10px;
+    }
+}
+
+
+/* =========================================
+   VERIFIED LABEL - PART DETAILS
+========================================= */
+
+.partscan-verified-modal .verified-part-details {
+    width: 92%;
+    margin: 6px auto 0;
+    max-height: 58px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* Header */
+.partscan-verified-modal .verified-part-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 2px 6px;
+
+    background: #f3f4f6;
+    border-bottom: 1px solid #d1d5db;
+
+    font-size: 8px;
+    font-weight: 700;
+    color: #6b7280;
+}
+
+/* Part row */
+.partscan-verified-modal .verified-part-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    min-height: 18px;
+    padding: 2px 6px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    gap: 10px;
+}
+
+/* Part number */
+.partscan-verified-modal .verified-part-number {
+    flex: 1;
+    min-width: 0;
+
+    text-align: left;
+}
+
+.partscan-verified-modal .verified-part-number strong {
+    display: block;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    color: #111827;
+
+    line-height: 1.1;
+
+    word-break: break-all;
+}
+
+/* Quantity */
+.partscan-verified-modal .verified-part-qty {
+    width: 45px;
+
+    flex-shrink: 0;
+
+    text-align: right;
+}
+
+.partscan-verified-modal .verified-part-qty strong {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    color: #111827;
+
+    line-height: 1.1;
+}
+
+
+/* =========================================
+   VERIFIED LABEL - BETTER VERTICAL FIT
+========================================= */
+
+.partscan-verified-modal .verified-label-preview {
+    padding-top: 12px;
+    overflow: hidden;
+}
+
+
+/* Check */
+.partscan-verified-modal .verified-check {
+    font-size: 30px;
+}
+
+
+/* Verified */
+.partscan-verified-modal .verified-title {
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+
+/* Invoice */
+.partscan-verified-modal .verified-invoice {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+
+/* QR */
+.partscan-verified-modal .verified-qr {
+    width: 85px;
+    height: 85px;
+
+    margin-top: 6px;
+
+    flex-shrink: 0;
+}
+
+.partscan-verified-modal .verified-qr svg {
+    width: 85px !important;
+    height: 85px !important;
+}
+
+
+/* =========================================
+   SMALL PDA / MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .partscan-verified-modal .verified-label-preview {
+        padding-top: 8px;
+    }
+
+    .partscan-verified-modal .verified-check {
+        font-size: 26px;
+    }
+
+    .partscan-verified-modal .verified-title {
+        font-size: 15px;
+        margin-top: 2px;
+    }
+
+    .partscan-verified-modal .verified-invoice {
+        font-size: 8px;
+        margin-top: 4px;
+    }
+
+    .partscan-verified-modal .verified-part-details {
+        width: 92%;
+        max-height: 52px;
+        margin-top: 4px;
+    }
+
+    .partscan-verified-modal .verified-part-header {
+        padding: 2px 5px;
+        font-size: 7px;
+    }
+
+    .partscan-verified-modal .verified-part-row {
+        min-height: 16px;
+        padding: 2px 5px;
+    }
+
+    .partscan-verified-modal .verified-part-number strong {
+        font-size: 8px;
+    }
+
+    .partscan-verified-modal .verified-part-qty {
+        width: 40px;
+    }
+
+    .partscan-verified-modal .verified-part-qty strong {
+        font-size: 9px;
+    }
+
+    .partscan-verified-modal .verified-qr {
+        width: 78px;
+        height: 78px;
+        margin-top: 5px;
+    }
+
+    .partscan-verified-modal .verified-qr svg {
+        width: 78px !important;
+        height: 78px !important;
+    }
+}
+
+/* =========================================================
+   PART SCAN WEB - VERIFICATION LABEL
+   Match the compact Mobility/PDA verification appearance.
+   This block intentionally comes LAST so it overrides all
+   earlier duplicate verification rules.
+========================================================= */
+
+.partscan-verified-modal .verified-label-preview {
+    width: 100% !important;
+    max-width: 400px !important;
+    height: 260px !important;
+    aspect-ratio: 100 / 65 !important;
+
+    margin: 0 auto !important;
+    padding: 10px 12px !important;
+
+    background: #fff !important;
+    border: 1px solid #22c55e !important;
+    border-radius: 8px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Green check */
+.partscan-verified-modal .verified-symbol {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+
+    color: #16a34a !important;
+    font-size: 32px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+
+    margin: 0 !important;
+}
+
+/* VERIFIED WITH / PHYSICAL SCANNED LOT */
+.partscan-verified-modal .verified-text {
+    flex: 0 0 auto !important;
+
+    color: #16a34a !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+
+    margin-top: 2px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* Invoice */
+.partscan-verified-modal .verified-invoice-no {
+    flex: 0 0 auto !important;
+
+    color: #111827 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+
+    margin-top: 6px !important;
+}
+
+/* Part details - no scrollbar for normal 3-5 part invoices */
+.partscan-verified-modal .verified-parts-modal {
+    flex: 0 0 auto !important;
+
+    width: 92% !important;
+    max-width: 340px !important;
+    height: 72px !important;
+    max-height: 72px !important;
+
+    margin: 6px auto 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    border-top: 1px solid #d1d5db !important;
+    border-bottom: 1px solid #d1d5db !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Part table header */
+.partscan-verified-modal .verified-parts-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    min-height: 16px !important;
+
+    padding: 2px 7px !important;
+
+    background: #f3f4f6 !important;
+
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    color: #6b7280 !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Part row */
+.partscan-verified-modal .verified-part-modal-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    width: 100% !important;
+    min-height: 18px !important;
+
+    padding: 2px 7px !important;
+
+    border-top: 1px solid #e5e7eb !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Part number */
+.partscan-verified-modal .verified-part-modal-number {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+
+    text-align: left !important;
+
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Quantity */
+.partscan-verified-modal .verified-part-modal-qty {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+
+    text-align: right !important;
+
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+
+/* QR - compact like Mobility */
+.partscan-verified-modal .verified-qr {
+    flex: 0 0 78px !important;
+
+    width: 78px !important;
+    height: 78px !important;
+
+    margin-top: 5px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.partscan-verified-modal .verified-qr svg {
+    width: 78px !important;
+    height: 78px !important;
+
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+/* Buttons */
+.partscan-verified-modal .verified-buttons {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    gap: 8px !important;
+    margin-top: 10px !important;
+}
+
+.partscan-verified-modal .verified-buttons button {
+    min-width: 75px !important;
+    height: 38px !important;
+
+    border-radius: 6px !important;
+    font-size: 14px !important;
+}
+
+/* Small PDA / mobile */
+@media (max-width: 480px) {
+
+    .partscan-verified-modal .verified-label-preview {
+        width: 100% !important;
+        max-width: 400px !important;
+        height: 245px !important;
+
+        padding: 8px 10px !important;
+    }
+
+    .partscan-verified-modal .verified-symbol {
+        font-size: 26px !important;
+    }
+
+    .partscan-verified-modal .verified-text {
+        font-size: 12px !important;
+        line-height: 1.15 !important;
+        margin-top: 2px !important;
+    }
+
+    .partscan-verified-modal .verified-invoice-no {
+        font-size: 9px !important;
+        margin-top: 5px !important;
+    }
+
+    .partscan-verified-modal .verified-parts-modal {
+        width: 92% !important;
+        height: 65px !important;
+        max-height: 65px !important;
+
+        margin-top: 5px !important;
+    }
+
+    .partscan-verified-modal .verified-parts-header {
+        min-height: 14px !important;
+        padding: 2px 5px !important;
+        font-size: 7px !important;
+    }
+
+    .partscan-verified-modal .verified-part-modal-row {
+        min-height: 17px !important;
+        padding: 2px 5px !important;
+    }
+
+    .partscan-verified-modal .verified-part-modal-number {
+        font-size: 8px !important;
+    }
+
+    .partscan-verified-modal .verified-part-modal-qty {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        font-size: 8px !important;
+    }
+
+    .partscan-verified-modal .verified-qr {
+        flex-basis: 68px !important;
+        width: 68px !important;
+        height: 68px !important;
+        margin-top: 4px !important;
+    }
+
+    .partscan-verified-modal .verified-qr svg {
+        width: 68px !important;
+        height: 68px !important;
+    }
+
+    .partscan-verified-modal .verified-buttons {
+        gap: 6px !important;
+        margin-top: 7px !important;
+    }
+
+    .partscan-verified-modal .verified-buttons button {
+        min-width: 65px !important;
+        height: 34px !important;
+        font-size: 12px !important;
+        padding: 4px 10px !important;
+    }
+}

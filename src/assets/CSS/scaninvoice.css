@@ -1,0 +1,789 @@
+/* =========================================
+   RESET & BASE
+========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+.scan-container {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+    background: #f5f7fc;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   HEADER  — fixed, never scrolls
+========================================= */
+.scan-header {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #0b43b5, #1d5eff);
+    color: #fff;
+    padding: 22px 20px;
+    border-radius: 0 0 28px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.scan-header h3 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.scan-header p {
+    margin-top: 5px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.scan-header svg {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.mobility-back-icon {
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.mobility-back-icon:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   BODY — fills remaining height, NO scroll
+========================================= */
+.scan-body {
+    flex: none;
+    min-height: auto;
+    max-width: 700px;
+    width: 100%;
+    margin: 4px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 10px;
+}
+/* =========================================
+   LABELS
+========================================= */
+.scan-label {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #173c8f;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.required {
+    color: red;
+    font-weight: bold;
+}
+
+/* =========================================
+   CUSTOMER SELECT  — fixed, never scrolls
+========================================= */
+.scan-body > .form-select,
+.scan-body > select {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   SCANNER BOX  — fixed
+========================================= */
+.scanner-box {
+    flex-shrink: 0;
+    position: relative;
+    height: 80px;
+    margin-top: 8px;
+    background: #eef3fb;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.scanner-image {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.scanner-input {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+}
+
+.scan-cursor {
+    position: absolute;
+    bottom: 10px;
+    width: 2px;
+    height: 18px;
+    background: #0b43b5;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%  { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Scanner box grows to fit the scanned text once there's something to
+   show, instead of staying pinned to its empty-state height. */
+.scanner-box.has-value {
+    height: auto;
+    min-height: 80px;
+    padding: 10px 12px;
+}
+
+.scanned-value-display {
+    width: 100%;
+    max-height: 140px;
+    overflow-y: auto;
+
+    background: #ffffff;
+    border: 1px solid #cfd8ea;
+    border-radius: 10px;
+    padding: 10px 12px;
+
+    font-size: 12px;
+    line-height: 1.5;
+    color: #1f2937;
+    word-break: break-all;
+    text-align: left;
+}
+
+/* =========================================
+   ADD BUTTON ROW  — fixed, sits right under the scanner box
+========================================= */
+.scan-add-row {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.scan-add-btn {
+    min-width: 100px;
+    height: 38px;
+    background: #0b43b5 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   INFO BOX
+========================================= */
+.info-box {
+    flex-shrink: 0;
+    margin-top: 12px;
+    background: #eaf1ff;
+    color: #173c8f;
+    padding: 12px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.info-icon {
+    color: #2563eb;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   SCAN BUTTON
+========================================= */
+.scan-btn {
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: 12px;
+    height: 44px;
+    border: none !important;
+    background: #0b43b5 !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+    color: #fff !important;
+}
+
+/* =========================================
+   SUMMARY ROW & CARDS — fixed
+========================================= */
+.summary-row {
+    flex-shrink: 0;
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.summary-card {
+    flex: 1;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card small {
+    display: block;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.summary-card h4 {
+    margin: 0;
+    color: #0b43b5;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.summary-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px !important;
+}
+
+.summary-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.sno-badge {
+    width: 24px;
+    height: 24px;
+    background: #eef4ff;
+    color: #0b43b5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.invoice-icon,
+.qty-icon {
+    background: #eef4ff;
+    color: #2563eb;
+}
+
+/* =========================================
+   TABLE SECTION — THIS is the scroll zone
+========================================= */
+.scan-table {
+    flex: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+    overflow: visible;
+    min-height: 170px;
+}
+/* alias for JSX that uses mscan-table */
+.mscan-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.mtable-title {
+    flex-shrink: 0;
+    color: #173c8f;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* =========================================
+   SEARCH PANEL — fixed inside table section
+========================================= */
+.search-panel {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.search-input {
+    width: 320px;
+}
+
+.search-btn {
+    min-width: 110px;
+}
+
+/* =========================================
+   DATA TABLE wrapper — scrollable area
+========================================= */
+.scan-table > div:last-of-type,
+.mscan-table > div:last-of-type {
+     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+/* react-data-table overrides */
+.rdt_TableWrapper {
+     overflow-y: auto !important;
+    overflow-x: auto !important;
+}
+
+.rdt_Table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.rdt_TableRow {
+    min-height: 40px !important;
+}
+
+.rdt_Pagination {
+    flex-shrink: 0;
+    border-top: 1px solid #eee;
+}
+
+/* plain table fallback */
+.mscan-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mscan-table th {
+    background: #0b43b5;
+    color: white;
+    font-size: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.mscan-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ececec;
+    font-size: 12px;
+}
+
+.mscan-table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* =========================================
+   BUTTON ROW — fixed at bottom, never scrolls
+========================================= */
+.btn-row {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    padding: 6px 0 8px;
+    background: #f5f7fc;
+    z-index: 10;
+}
+
+.cancel-btn {
+    flex: 1;
+    height: 44px;
+    background: #ffffff !important;
+    color: #0b43b5 !important;
+    border: 2px solid #0b43b5 !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+}
+
+.cancel-btn:hover {
+    background: #eef4ff !important;
+    color: #0b43b5 !important;
+    border-color: #0b43b5 !important;
+}
+
+.cancel-btn svg {
+    color: #0b43b5 !important;
+    margin-right: 6px;
+}
+
+.msave-btn {
+    flex: 1;
+    height: 44px;
+    background: #0b43b5 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+}
+
+.msave-btn svg {
+    color: #fff !important;
+    margin-right: 6px;
+}
+
+.scan-btn svg,
+.msave-btn svg,
+.cancel-btn svg {
+    margin-right: 6px;
+}
+
+/* =========================================
+   GATE DETAILS CARD
+========================================= */
+.gate-details-card {
+    margin-top: 12px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #e5eaf5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.gate-card-title {
+    color: #0b43b5;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eef2f7;
+    padding-bottom: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: #666;
+    font-size: 13px;
+}
+
+.detail-row strong {
+    color: #0b43b5;
+    font-size: 14px;
+}
+
+
+.invoice-table .rdt_TableHeadRow,
+.invoice-table .rdt_TableCol,
+.invoice-table .rdt_TableCol div {
+    background: #0b43b5 !important;
+    color: #fff !important;
+}
+
+.invoice-table .rdt_Table {
+    background: #fff !important;
+}
+
+.scan-container .rdt_TableHeadRow {
+    background: #0b43b5 !important;
+}
+
+.scan-container .rdt_TableCol {
+    background: #0b43b5 !important;
+    color: #ffffff !important;
+}
+
+.scan-container .rdt_TableCol div {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* =========================================
+   RESPONSIVE — LARGE DESKTOP (1440px+)
+========================================= */
+@media (min-width: 1440px) {
+    .scan-body       { max-width: 700px; }
+    .scan-header h3  { font-size: 34px; }
+    .scanner-box     { height: 110px; }
+    .scanner-image   { width: 80px; height: 80px; }
+    .summary-card h4 { font-size: 26px; }
+    .rdt_Table       { font-size: 14px; }
+}
+
+/* =========================================
+   RESPONSIVE — DESKTOP (1200px - 1439px)
+========================================= */
+@media (min-width: 1200px) and (max-width: 1439px) {
+    .scan-body      { max-width: 650px; }
+    .scanner-box    { height: 100px; }
+    .scanner-image  { width: 70px; height: 70px; }
+    .scan-header h3 { font-size: 30px; }
+}
+
+/* =========================================
+   RESPONSIVE — LAPTOP (992px - 1199px)
+========================================= */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .scan-body       { max-width: 600px; }
+    .scanner-box     { height: 90px; }
+    .scanner-image   { width: 65px; height: 65px; }
+    .scan-header h3  { font-size: 28px; }
+    .summary-card h4 { font-size: 22px; }
+}
+
+/* =========================================
+   RESPONSIVE — TABLET (768px - 991px)
+========================================= */
+@media (min-width: 768px) and (max-width: 991px) {
+    .scan-body      { max-width: 550px; padding: 0 10px; }
+    .scan-header    { padding: 18px 20px; }
+    .scan-header h3 { font-size: 24px; }
+    .scanner-box    { height: 85px; }
+    .scanner-image  { width: 60px; height: 60px; }
+    .summary-row    { gap: 10px; }
+    .btn-row        { gap: 10px; }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE (max-width: 767px)
+========================================= */
+@media (max-width: 767px) {
+
+    .search-panel {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+
+    .search-input {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .search-btn {
+        width: 70px;
+        min-width: 70px;
+        height: 38px;
+        padding: 0 5px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL MOBILE / PDA (max-width: 480px)
+========================================= */
+/* =========================================
+   PDA / HANDHELD - FULL PAGE SCROLL
+========================================= */
+@media (max-width: 480px) {
+
+    html,
+    body,
+    #root {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .scan-container {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .scan-body {
+        flex: none !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding-bottom: 12px;
+    }
+
+    .scan-table {
+        flex: none !important;
+        min-height: 170px !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin-top: 5px;
+    }
+
+    .mtable-title {
+        flex-shrink: 0;
+        display: block !important;
+        font-size: 11px;
+        margin-bottom: 3px;
+    }
+
+    .search-panel {
+        flex-shrink: 0;
+        display: flex;
+        width: 100%;
+        margin-bottom: 4px;
+    }
+
+    /* React DataTable */
+    .scan-table .rdt_Table {
+        width: 100% !important;
+    }
+
+    .scan-table .rdt_TableWrapper {
+        height: 150px !important;
+        max-height: 150px !important;
+        overflow-y: auto !important;
+        overflow-x: auto !important;
+    }
+
+    .scan-table .rdt_TableHead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    .scan-table .rdt_TableHeadRow {
+        min-height: 28px !important;
+    }
+
+    .scan-table .rdt_TableRow {
+        min-height: 30px !important;
+    }
+
+    .scan-table .rdt_TableCol {
+        font-size: 8px !important;
+        padding: 3px !important;
+    }
+
+    .scan-table .rdt_TableCell {
+        font-size: 9px !important;
+        padding: 3px !important;
+    }
+
+    .btn-row {
+        flex-shrink: 0 !important;
+        position: relative !important;
+        width: 100%;
+        padding: 5px 0 8px;
+        background: #f5f7fc;
+    }
+}
+
+
+/* ============================================================
+   Gate Exit API processing/loading state
+   ============================================================ */
+.gate-exit-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    animation: gateExitSpin 0.75s linear infinite;
+    flex-shrink: 0;
+}
+
+.gate-exit-spinner-blue {
+    border-color: rgba(11, 67, 181, 0.20);
+    border-top-color: #0b43b5;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+}
+
+.gate-exit-processing-box {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px;
+    min-height: 64px;
+}
+
+.gate-exit-progress-track {
+    width: 100%;
+    height: 4px;
+    margin-top: 10px;
+    background: rgba(11, 67, 181, 0.12);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.gate-exit-progress-bar {
+    width: 35%;
+    height: 100%;
+    background: #0b43b5;
+    border-radius: 99px;
+    animation: gateExitProgress 1.2s ease-in-out infinite;
+}
+
+.gate-exit-scanning {
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+.scan-add-btn:disabled {
+    cursor: not-allowed !important;
+    opacity: 0.75;
+}
+
+@keyframes gateExitSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gateExitProgress {
+    0% {
+        transform: translateX(-120%);
+    }
+    50% {
+        transform: translateX(180%);
+    }
+    100% {
+        transform: translateX(320%);
+    }
+}
+
+
