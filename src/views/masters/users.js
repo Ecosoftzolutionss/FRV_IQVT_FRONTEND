@@ -1,18 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import DataTable from 'react-data-table-component'
-import {
-  CButton,
-  CFormInput,
-  CRow,
-  CCol,
-  CCard,
-  CCardBody,
-  CModal,
-  CModalHeader,
-  CModalTitle,
-  CModalBody,
-  CModalFooter,
-} from '@coreui/react'
+import {CButton,CFormInput,CRow,CCol,CCard,CCardBody,CModal,CModalHeader,CModalTitle,CModalBody,CModalFooter,} from '@coreui/react'
 import { FaEdit, FaTrash, FaUsers, FaEye, FaEyeSlash, FaSave } from 'react-icons/fa'
 import { toast } from 'react-toastify'
 import API from '../../api.js'

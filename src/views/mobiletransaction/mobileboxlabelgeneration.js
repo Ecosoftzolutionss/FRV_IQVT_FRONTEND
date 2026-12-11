@@ -1,19 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import {
-    FaBox,
-    FaBarcode,
-    FaCheckCircle,
-    FaPrint,
-    FaTrash,
-    FaSearch,
-    FaSignOutAlt,
-    FaCube,
-    FaTimes,
-    FaExclamationTriangle,
-} from 'react-icons/fa';
-
-
+import {FaBox,FaBarcode,FaCheckCircle,FaPrint,FaTrash,FaSearch,FaSignOutAlt,FaCube,FaTimes,FaExclamationTriangle,} from 'react-icons/fa';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { CSpinner } from '@coreui/react';
@@ -35,33 +22,26 @@ const MobileBoxLabelGeneration = () => {
     const barcodeRef = useRef(null);
     const scanInProgressRef = useRef(false);
     const scanTimerRef = useRef(null);
-
     const [boxes, setBoxes] = useState([]);
     const [selectedBoxId, setSelectedBoxId] = useState('');
-
     const [partNumber, setPartNumber] = useState('');
     const [partName, setPartName] = useState('');
     const [uom, setUom] = useState('');
-
     const [stuffQuantity, setStuffQuantity] = useState(10);
     const [sessionQuantity, setSessionQuantity] = useState(10);
     const [sessionId, setSessionId] = useState(null);
-
     const [barcode, setBarcode] = useState('');
     const [scannedParts, setScannedParts] = useState([]);
     const [searchText, setSearchText] = useState('');
-
     const [loading, setLoading] = useState(true);
     const [scanLoading, setScanLoading] = useState(false);
     const [generateLoading, setGenerateLoading] = useState(false);
-
     const [status, setStatus] = useState('Loading...');
     const [statusType, setStatusType] = useState('waiting');
-
     const [generatedLabel, setGeneratedLabel] = useState(null);
     const [showGeneratedModal, setShowGeneratedModal] = useState(false);
     const [showBoxChangeModal, setShowBoxChangeModal] = useState(false);
-const [pendingBoxId, setPendingBoxId] = useState('');
+    const [pendingBoxId, setPendingBoxId] = useState('');
 
     // ------------------------------------
     // ERROR MESSAGE
@@ -808,9 +788,6 @@ const cancelBoxChange = () => {
         document.body
     )
 }
-
-
-
             {/* HEADER */}
 
             <div className="mbl-header">
